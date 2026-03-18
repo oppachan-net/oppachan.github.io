@@ -1,217 +1,367 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Register ScrollTrigger
   gsap.registerPlugin(ScrollTrigger);
-
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  const header = document.querySelector(".header");
   const navToggle = document.querySelector(".nav-toggle");
-  const primaryNavigation = document.getElementById("primary-navigation");
-  const closeMobileNav = () => {
-    document.body.classList.remove("nav-open");
-    if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+  const navLinks = gsap.utils.toArray(".nav-links a");
+
+  tl.from(".header", { y: -50, opacity: 0, duration: 0.7 })
+    .to(
+      ".reveal",
+      {
+        opacity: 1,
+        y: 0,
+        stagger: 0.12,
+        duration: 0.8,
+      },
+      "-=0.3",
+    )
+    .from(
+      ".hero-image-wrap",
+      {
+        scale: 0.92,
+        opacity: 0,
+        duration: 0.9,
+      },
+      "-=0.75",
+    )
+    .from(
+      ".floating-badge",
+      {
+        opacity: 0,
+        y: 14,
+        stagger: 0.16,
+        duration: 0.55,
+      },
+      "-=0.55",
+    );
+
+  gsap.to(".floating-badge--one", {
+    y: -10,
+    duration: 1.9,
+    ease: "sine.inOut",
+    repeat: -1,
+    yoyo: true,
+  });
+
+  gsap.to(".floating-badge--two", {
+    y: 10,
+    duration: 2.1,
+    ease: "sine.inOut",
+    repeat: -1,
+    yoyo: true,
+  });
+
+  window.addEventListener("mousemove", (event) => {
+    const x = (event.clientX / window.innerWidth - 0.5) * 30;
+    const y = (event.clientY / window.innerHeight - 0.5) * 20;
+
+    gsap.to(".bg-orb--one", {
+      x: -x,
+      y: -y,
+      duration: 1.1,
+      overwrite: "auto",
+    });
+    gsap.to(".bg-orb--two", {
+      x: x,
+      y: y,
+      duration: 1.1,
+      overwrite: "auto",
+    });
+  });
+
+  gsap.utils.toArray(".about-reveal").forEach((item) => {
+    gsap.to(item, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 82%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray(".project-reveal").forEach((item) => {
+    gsap.to(item, {
+      opacity: 1,
+      y: 0,
+      duration: 0.85,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 84%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray(".trust-reveal").forEach((item) => {
+    gsap.to(item, {
+      opacity: 1,
+      y: 0,
+      duration: 0.85,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 84%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray(".cta-reveal").forEach((item) => {
+    gsap.to(item, {
+      opacity: 1,
+      y: 0,
+      duration: 0.85,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 86%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray(".ai-reveal").forEach((item) => {
+    gsap.to(item, {
+      opacity: 1,
+      y: 0,
+      duration: 0.85,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 86%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.utils.toArray("main > section:not(#home)").forEach((section) => {
+    gsap.from(section, {
+      opacity: 0.22,
+      y: 34,
+      duration: 0.85,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: section,
+        start: "top 88%",
+        once: true,
+      },
+    });
+  });
+
+  gsap.from(".footer-layout > *", {
+    opacity: 0,
+    y: 20,
+    duration: 0.8,
+    stagger: 0.15,
+    scrollTrigger: {
+      trigger: ".footer",
+      start: "top 90%",
+      once: true,
+    },
+  });
+
+  const neonBorders = gsap.utils.toArray(".neon-border");
+  const isNeonExtreme = document.body.classList.contains("neon-extreme");
+  neonBorders.forEach((el, index) => {
+    const isProjectCardBorder = el.classList.contains("project-card");
+    const baseRotateDuration = isProjectCardBorder
+      ? 3.4
+      : 6 + (index % 4) * 0.7;
+    const baseShiftDuration = isProjectCardBorder
+      ? 1.8
+      : 2.8 + (index % 3) * 0.25;
+    const rotateTween = gsap.to(el, {
+      "--border-angle": "360deg",
+      duration: isNeonExtreme ? baseRotateDuration * 0.72 : baseRotateDuration,
+      repeat: -1,
+      ease: "none",
+    });
+
+    const shiftTween = gsap.to(el, {
+      "--bg-shift": "100%",
+      duration: isNeonExtreme ? baseShiftDuration * 0.72 : baseShiftDuration,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+    });
+
+    el.addEventListener("mouseenter", () => {
+      const hoverScale = isProjectCardBorder ? 7.2 : 4.8;
+      gsap.to([rotateTween, shiftTween], {
+        timeScale: isNeonExtreme ? hoverScale * 1.25 : hoverScale,
+        duration: 0.16,
+      });
+    });
+
+    el.addEventListener("mouseleave", () => {
+      gsap.to([rotateTween, shiftTween], { timeScale: 1, duration: 0.28 });
+    });
+  });
+
+  const projectCards = gsap.utils.toArray(".project-card");
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  const resetCardTransform = (card) => {
+    gsap.to(card, {
+      rotateX: 0,
+      rotateY: 0,
+      duration: 0.35,
+      ease: "power2.out",
+    });
   };
-  if (navToggle && primaryNavigation) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = document.body.classList.toggle("nav-open");
-      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-    primaryNavigation.addEventListener("click", (e) => {
-      const target = e.target;
-      if (target && target.tagName === "A") closeMobileNav();
-    });
-    document.addEventListener("pointerdown", (e) => {
-      if (!document.body.classList.contains("nav-open")) return;
-      const target = e.target;
-      if (!target) return;
-      if (navToggle.contains(target) || primaryNavigation.contains(target))
-        return;
-      closeMobileNav();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMobileNav();
-    });
-  }
 
-  // Hero Reveal animations on load
-  const heroTl = gsap.timeline();
-  heroTl.to(".hero .reveal", {
-    opacity: 1,
-    y: 0,
-    duration: 1.2,
-    stagger: 0.2,
-    ease: "power4.out",
-    delay: 0.5,
-  });
+  projectCards.forEach((card) => {
+    if (isFinePointer.matches) {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const px = ((event.clientX - rect.left) / rect.width) * 100;
+        const py = ((event.clientY - rect.top) / rect.height) * 100;
+        const ry = (px - 50) * 0.08;
+        const rx = (50 - py) * 0.08;
 
-  // About & Project section reveal on scroll
-  gsap.utils
-    .toArray(".reveal")
-    .filter((el) => !el.closest(".hero"))
-    .forEach((el) => {
-      gsap.fromTo(
-        el,
-        {
-          opacity: 0,
-          y: 50,
-          scale: 0.95,
-        },
-        {
-          scrollTrigger: {
-            trigger: el,
-            start: "top 90%",
-            toggleActions: "play none none none",
-          },
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 1.2,
-          ease: "power3.out",
-        },
-      );
-    });
-
-  // Three.js Border Animation
-  initThreeBorder();
-
-  // p5.js Background Particles
-  initP5Background();
-
-  // Smooth scroll for nav links
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute("href"));
-      if (target) {
-        target.scrollIntoView({
-          behavior: "smooth",
+        card.style.setProperty("--mx", `${px}%`);
+        card.style.setProperty("--my", `${py}%`);
+        gsap.to(card, {
+          rotateX: rx,
+          rotateY: ry,
+          transformPerspective: 900,
+          transformOrigin: "center center",
+          duration: 0.22,
+          overwrite: "auto",
         });
-      }
-      closeMobileNav();
-    });
-  });
-});
+      });
 
-function initP5Background() {
-  new p5((p) => {
-    let particles = [];
-    const count = 80;
+      card.addEventListener("mouseleave", () => {
+        resetCardTransform(card);
+      });
+    } else {
+      const touchActive = () => {
+        card.classList.add("is-touch-active");
+      };
+      const touchInactive = () => {
+        card.classList.remove("is-touch-active");
+        resetCardTransform(card);
+      };
 
-    p.setup = () => {
-      const canvas = p.createCanvas(p.windowWidth, p.windowHeight);
-      canvas.parent("p5-background");
-      for (let i = 0; i < count; i++) {
-        particles.push(new Particle(p));
-      }
-    };
-
-    p.draw = () => {
-      p.clear();
-      for (let particle of particles) {
-        particle.update();
-        particle.draw();
-      }
-    };
-
-    p.windowResized = () => {
-      p.resizeCanvas(p.windowWidth, p.windowHeight);
-    };
-
-    class Particle {
-      constructor(p) {
-        this.p = p;
-        this.reset();
-      }
-
-      reset() {
-        this.x = this.p.random(this.p.width);
-        this.y = this.p.random(this.p.height);
-        this.size = this.p.random(1, 4);
-        this.speedX = this.p.random(-0.5, 0.5);
-        this.speedY = this.p.random(-0.5, 0.5);
-        this.alpha = this.p.random(50, 150);
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (
-          this.x < 0 ||
-          this.x > this.p.width ||
-          this.y < 0 ||
-          this.y > this.p.height
-        ) {
-          this.reset();
-        }
-      }
-
-      draw() {
-        this.p.noStroke();
-        this.p.fill(56, 189, 248, this.alpha);
-        this.p.circle(this.x, this.y, this.size);
-      }
+      card.addEventListener("pointerdown", touchActive);
+      card.addEventListener("pointerup", touchInactive);
+      card.addEventListener("pointercancel", touchInactive);
+      card.addEventListener("pointerleave", touchInactive);
     }
   });
-}
 
-function initThreeBorder() {
-  const container = document.getElementById("three-border-canvas");
-  if (!container) return;
+  const closeMenu = () => {
+    header?.classList.remove("menu-open");
+    if (navToggle) {
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  };
 
-  const width = 260;
-  const height = 260;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
-  camera.position.z = 5;
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(window.devicePixelRatio);
-  container.appendChild(renderer.domElement);
-
-  // Create a glowing ring
-  const geometry = new THREE.TorusGeometry(3.0, 0.08, 16, 100);
-  const material = new THREE.MeshBasicMaterial({
-    color: 0x38bdf8,
-    transparent: true,
-    opacity: 0.8,
-    side: THREE.DoubleSide,
-  });
-  const torus = new THREE.Mesh(geometry, material);
-  scene.add(torus);
-
-  // Add a second, thinner glowing ring for complexity
-  const geometry2 = new THREE.TorusGeometry(3.2, 0.03, 16, 100);
-  const material2 = new THREE.MeshBasicMaterial({
-    color: 0x66e0ff,
-    transparent: true,
-    opacity: 0.5,
-    side: THREE.DoubleSide,
-  });
-  const torus2 = new THREE.Mesh(geometry2, material2);
-  scene.add(torus2);
-
-  // Animation loop
-  function animate() {
-    requestAnimationFrame(animate);
-
-    torus.rotation.x += 0.01;
-    torus.rotation.y += 0.005;
-    torus.rotation.z += 0.01;
-
-    torus2.rotation.x -= 0.005;
-    torus2.rotation.y -= 0.01;
-    torus2.rotation.z += 0.015;
-
-    // Pulsing opacity and scale
-    const time = Date.now() * 0.002;
-    material.opacity = 0.5 + Math.sin(time) * 0.3;
-    material2.opacity = 0.3 + Math.cos(time * 1.5) * 0.2;
-
-    const scale = 1 + Math.sin(time * 0.5) * 0.05;
-    torus.scale.set(scale, scale, scale);
-
-    renderer.render(scene, camera);
+  if (navToggle) {
+    navToggle.addEventListener("click", () => {
+      const willOpen = !header?.classList.contains("menu-open");
+      header?.classList.toggle("menu-open");
+      navToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
   }
 
-  animate();
-}
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      closeMenu();
+      const targetId = link.getAttribute("href");
+      if (!targetId || !targetId.startsWith("#")) {
+        return;
+      }
+      const target = document.querySelector(targetId);
+      if (!target) {
+        return;
+      }
+      const targetInner = target.querySelector(".container") || target;
+      gsap.fromTo(
+        targetInner,
+        { y: 24, opacity: 0.5 },
+        { y: 0, opacity: 1, duration: 0.55, ease: "power2.out", delay: 0.16 },
+      );
+    });
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 980) {
+      closeMenu();
+    }
+  });
+
+  const chatInput =
+    document.getElementById("message") || document.getElementById("chatInput");
+  const aiResponse = document.getElementById("aiResponse");
+
+  window.sendMessage = async () => {
+    if (!chatInput || !aiResponse) {
+      return;
+    }
+
+    const message = chatInput.value.trim();
+    if (!message) {
+      aiResponse.innerText = "Silakan tulis pertanyaan terlebih dahulu.";
+      return;
+    }
+
+    aiResponse.innerText = "AI sedang menyiapkan jawaban...";
+
+    try {
+      const webhookUrl = "https://oppachan.app.n8n.cloud/webhook/ai-agent";
+      const executionMode = "production";
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message,
+          sessionId: "visitor1",
+          requestContext: {
+            headers: {
+              "sec-fetch-user": "?1",
+              "upgrade-insecure-requests": "1",
+              "x-forwarded-for": "103.159.194.179, 162.158.108.41",
+              "x-forwarded-host": "oppachan.app.n8n.cloud",
+              "x-forwarded-port": "443",
+              "x-forwarded-proto": "https",
+              "x-forwarded-server": "traefik-prod-users-gwc-41-5d7cbdb65-ngscg",
+              "x-is-trusted": "yes",
+              "x-real-ip": "103.159.194.179",
+            },
+            params: {},
+            query: {},
+            body: {},
+            webhookUrl,
+            executionMode,
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Gagal menghubungi AI agent.");
+      }
+
+      const data = await response.json();
+      console.log(data);
+      const normalizedReply =
+        data?.reply ||
+        data?.output ||
+        data?.response ||
+        data?.message ||
+        (typeof data === "string" ? data : "");
+      aiResponse.innerText =
+        normalizedReply || "Belum ada jawaban dari AI agent.";
+    } catch (error) {
+      aiResponse.innerText = "Terjadi kendala. Coba lagi sebentar lagi.";
+    }
+  };
+});

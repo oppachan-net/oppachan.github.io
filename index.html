@@ -1,282 +1,452 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OPPACHAN | Modern Web Developer</title>
+    <meta
+      name="description"
+      content="OPPACHAN - Web Developer Indonesia. Jasa pembuatan website modern, cepat, dan profesional untuk bisnis & UMKM."
+    />
+    <meta
+      name="keywords"
+      content="web developer, landing page, jasa website, oppachan, indonesia"
+    />
+    <meta name="author" content="OPPACHAN" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oppachan.net/" />
+    <meta property="og:title" content="OPPACHAN | Web Developer Indonesia" />
+    <meta
+      property="og:description"
+      content="Bangun website keren yang bikin bisnis kamu terlihat lebih profesional."
+    />
+    <meta property="og:image" content="asset/main-foto.png" />
+
+    <title>OPPACHAN | Home</title>
+    <link rel="icon" type="image/png" href="asset/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap"
       rel="stylesheet"
-    />
-    <!-- Font Awesome for social icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="css/styles.css" />
-    <!-- Spline Viewer Script -->
-    <script
-      type="module"
-      src="https://unpkg.com/@splinetool/viewer@1.12.68/build/spline-viewer.js"
-    ></script>
-    <!-- GSAP for smooth animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Three.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-    <!-- p5.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   </head>
-  <body>
-    <div class="spotlight"></div>
-    <div id="p5-background"></div>
+  <body class="neon-extreme">
+    <div class="bg-orb bg-orb--one"></div>
+    <div class="bg-orb bg-orb--two"></div>
+    <div class="bg-grid"></div>
 
-    <header>
-      <nav class="container">
-        <div class="logo">OPPACHAN</div>
+    <header class="header">
+      <nav class="nav container">
+        <a href="#home" class="logo">
+          <img src="asset/logo.png" alt="OPPACHAN logo" />
+          <span>OPPACHAN</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#trust">Why Us</a></li>
+          <li class="nav-links-cta">
+            <a
+              href="https://wa.me/6288975591664"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-links-cta-btn"
+              >Konsultasi Gratis</a
+            >
+          </li>
+        </ul>
+
+        <a
+          href="https://wa.me/6288975591664"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-cta neon-border"
+          >Konsultasi Gratis</a
+        >
+
         <button
-          class="nav-toggle"
           type="button"
-          aria-controls="primary-navigation"
+          class="nav-toggle"
+          aria-label="Buka menu navigasi"
           aria-expanded="false"
         >
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-        <div class="nav-links" id="primary-navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact" class="btn-contact">Let's Talk</a>
-        </div>
       </nav>
     </header>
 
     <main>
       <section id="home" class="hero">
-        <div class="spline-container">
-          <spline-viewer
-            url="https://prod.spline.design/UQ1NGW0C9n587iHB/scene.splinecode"
-          ></spline-viewer>
-        </div>
+        <div class="container hero-layout">
+          <div class="hero-content">
+            <p class="hero-eyebrow reveal">
+              Web Developer & AI Automation Indonesia
+            </p>
+            <h1 class="hero-title reveal">
+              Buat Website Keren,modern & Responsive + Chatbot AI
+            </h1>
+            <p class="hero-description reveal">
+              Saya membantu kamu membangun website yang cepat, modern, dan
+              elegant. Menambah profesionalisme usaha yang kamu naungi sekarang.
+            </p>
+            <div class="hero-actions reveal">
+              <a
+                href="https://wa.me/6288975591664"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                >Mulai Proyek</a
+              >
+              <a href="#projects" class="btn btn-secondary">Lihat Preview</a>
+            </div>
+            <div class="hero-stats reveal">
+              <div class="stat-card neon-border">
+                <strong>Chatbot AI</strong>
+                <span>AI Automation ready</span>
+              </div>
+              <div class="stat-card neon-border">
+                <strong>24 Jam</strong>
+                <span>Fast Response</span>
+              </div>
+              <div class="stat-card neon-border">
+                <strong>SEO Ready</strong>
+                <span>Untuk Ranking Google</span>
+              </div>
+            </div>
+          </div>
 
-        <div class="hero-content container">
-          <h1 class="reveal">OPPACHAN</h1>
-          <p class="reveal subtitle">Modern Web Developer</p>
-          <div class="cta reveal">
-            <a href="#about" class="btn-primary">Let's Start</a>
+          <div class="hero-visual reveal">
+            <div class="hero-image-wrap neon-border">
+              <img src="asset/main-foto.png" alt="Hero visual portfolio" />
+            </div>
+            <div class="floating-badge floating-badge--one">
+              ⚡ Fast Loading
+            </div>
+            <div class="floating-badge floating-badge--two">
+              🚀 Siap Closing Client
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="about" class="about section-padding">
-        <div class="container">
-          <div class="about-grid">
-            <div class="about-text reveal">
-              <h2 class="section-title">Hello! ,Welcome To My Portfolio</h2>
-              <div class="profile-info">
-                <p class="label">Name</p>
-                <p class="value">Zaenal Arifin</p>
-              </div>
-              <div class="profile-info">
-                <p class="label">Profession</p>
-                <p class="value">Modern Web Developer</p>
-              </div>
-              <p class="description">
-                I am a passionate developer focused on creating immersive and
-                interactive web experiences. I combine technical expertise with
-                creative design to build websites that stand out.
+      <section id="about" class="about">
+        <div class="container about-layout">
+          <div class="about-content">
+            <p class="section-label about-reveal">About Me</p>
+            <h2 class="section-title about-reveal">
+              Tak kenal maka tak sayang, Siapa sih saya?
+            </h2>
+            <div class="about-card about-reveal neon-border">
+              <p>
+                Saya OPPACHAN, web developer yang fokus membangun website bisnis
+                modern dengan tampilan premium dan performa tinggi. Dengan skill
+                yang saya punya berkat pengalaman yang saya dapat selama ini
+                sangat siap membantu anda memujudkat website yang anda impikan.
               </p>
             </div>
-            <div class="skills-container reveal">
-              <div class="profile-image-container" id="profile-container">
-                <div id="three-border-canvas"></div>
-                <div class="profile-photo-wrapper">
-                  <img
-                    src="asset/main-foto.png"
-                    alt="OPPACHAN Profile"
-                    class="profile-photo"
-                  />
-                </div>
+            <div class="about-card about-reveal neon-border">
+              <h3>Apa yang Saya Kerjakan</h3>
+              <p>
+                Saya membantu brand dan UMKM membuat landing page, company
+                profile, serta automasi digital supaya lebih mudah dapat client.
+              </p>
+            </div>
+          </div>
+
+          <div class="skills-panel about-reveal neon-border">
+            <h3>Skill Utama</h3>
+            <div class="skills-grid">
+              <div class="skill-item neon-border"><span>🌐</span> HTML</div>
+              <div class="skill-item neon-border"><span>🎨</span> CSS</div>
+              <div class="skill-item neon-border"><span>☕</span> Java</div>
+              <div class="skill-item neon-border"><span>⚛️</span> React</div>
+              <div class="skill-item neon-border"><span>▲</span> Next.js</div>
+              <div class="skill-item neon-border"><span>🔌</span> API</div>
+              <div class="skill-item neon-border">
+                <span>🤖</span> AI Automation
               </div>
-              <h3 class="skills-title">Technical Skills</h3>
-              <div class="skills-grid">
-                <div class="skill-item">HTML</div>
-                <div class="skill-item">CSS</div>
-                <div class="skill-item">JavaScript</div>
-                <div class="skill-item">Three.js</div>
-                <div class="skill-item">p5.js</div>
-                <div class="skill-item">Spline</div>
-              </div>
+              <div class="skill-item neon-border"><span>🥷</span> AI Ninja</div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="projects" class="projects section-padding">
+      <section id="projects" class="projects">
         <div class="container">
-          <h2 class="section-title reveal">My Projects</h2>
+          <p class="section-label project-reveal">Projects</p>
+          <h2 class="section-title project-reveal">Project Pilihan</h2>
+          <p class="projects-intro project-reveal">
+            Beberapa hasil website yang saya kerjakan untuk kebutuhan personal
+            brand, bisnis, dan landing page conversion.
+          </p>
+
           <div class="projects-grid">
-            <!-- Project 1 -->
             <a
               href="https://oppachan.net"
               target="_blank"
-              class="project-card reveal"
+              rel="noopener noreferrer"
+              class="project-card project-reveal neon-border"
             >
-              <div class="project-border-line"></div>
-              <div class="project-content">
-                <div class="project-image">
-                  <img src="asset/portfolio.png" alt="Portfolio Website" />
-                </div>
-                <div class="project-details">
-                  <span class="project-category">Portfolio</span>
-                  <h3>Portfolio Website</h3>
-                  <p>
-                    Personal portfolio with futuristic design and 3D
-                    interactions.
-                  </p>
-                  <span class="project-link">oppachan.net</span>
-                </div>
+              <div class="project-thumb">
+                <img
+                  src="asset/portfolio.png"
+                  alt="Project Portfolio Website"
+                />
+              </div>
+              <div class="project-body">
+                <span class="project-tag">Portfolio Website</span>
+                <h3>Personal Branding Site</h3>
+                <p>
+                  Website portfolio modern untuk tampil profesional dan mudah
+                  menarik client baru.
+                </p>
               </div>
             </a>
 
-            <!-- Project 2 -->
             <a
               href="https://htsa.oppachan.net"
               target="_blank"
-              class="project-card reveal"
+              rel="noopener noreferrer"
+              class="project-card project-reveal neon-border"
             >
-              <div class="project-border-line"></div>
-              <div class="project-content">
-                <div class="project-image">
-                  <img src="asset/e-commerce.png" alt="HTSA E-Commerce" />
-                </div>
-                <div class="project-details">
-                  <span class="project-category">E-Commerce</span>
-                  <h3>HTSA E-Commerce</h3>
-                  <p>
-                    Modern online store platform with seamless shopping
-                    experience.
-                  </p>
-                  <span class="project-link">htsa.oppachan.net</span>
-                </div>
+              <div class="project-thumb">
+                <img
+                  src="asset/e-commerce.png"
+                  alt="Project E-Commerce Website"
+                />
+              </div>
+              <div class="project-body">
+                <span class="project-tag">E-Commerce Website</span>
+                <h3>Online Store Experience</h3>
+                <p>
+                  Platform jualan online dengan UI clean, struktur produk rapi,
+                  dan flow checkout yang nyaman.
+                </p>
               </div>
             </a>
 
-            <!-- Project 3 -->
             <a
               href="https://gas.oppachan.net"
               target="_blank"
-              class="project-card reveal"
+              rel="noopener noreferrer"
+              class="project-card project-reveal neon-border"
             >
-              <div class="project-border-line"></div>
-              <div class="project-content">
-                <div class="project-image">
-                  <img src="asset/gas.png" alt="GAS Landing Page" />
-                </div>
-                <div class="project-details">
-                  <span class="project-category">Landing Page</span>
-                  <h3>GAS Landing Page</h3>
+              <div class="project-thumb">
+                <img src="asset/gas.png" alt="Project Landing Page" />
+              </div>
+              <div class="project-body">
+                <span class="project-tag">Landing Page</span>
+                <h3>High Conversion Landing</h3>
+                <p>
+                  Landing page fokus conversion dengan struktur copy yang kuat
+                  dan visual modern.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="trust" class="trust">
+        <div class="container trust-layout">
+          <div class="why-wrap">
+            <p class="section-label trust-reveal">Kenapa Pilih Saya</p>
+            <h2 class="section-title trust-reveal">
+              Alasan Client Nyaman Kerja Bareng OPPACHAN
+            </h2>
+            <ul class="why-list">
+              <li class="why-item trust-reveal neon-border">
+                <span class="why-icon">⚡</span>
+                <div>
+                  <h3>Fast Delivery</h3>
                   <p>
-                    High-conversion landing page with clean and bold typography.
+                    Pengerjaan terstruktur dengan progres jelas setiap tahap.
                   </p>
-                  <span class="project-link">gas.oppachan.net</span>
                 </div>
-              </div>
-            </a>
+              </li>
+              <li class="why-item trust-reveal neon-border">
+                <span class="why-icon">🎯</span>
+                <div>
+                  <h3>Fokus Conversion</h3>
+                  <p>
+                    Desain bukan cuma bagus, tapi diarahkan untuk closing
+                    client.
+                  </p>
+                </div>
+              </li>
+              <li class="why-item trust-reveal neon-border">
+                <span class="why-icon">🛠️</span>
+                <div>
+                  <h3>Support & Revisi</h3>
+                  <p>
+                    Komunikasi cepat, update rutin, dan revisi secukupnya sampai
+                    sesuai target.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="testi-wrap">
+            <p class="section-label trust-reveal">Testimoni</p>
+            <div class="testi-list">
+              <article class="testi-card trust-reveal neon-border">
+                <p>
+                  “Website saya naik kelas banget. Client jadi lebih percaya
+                  karena tampilannya profesional.”
+                </p>
+                <div class="testi-meta">
+                  <strong>Raka Pratama</strong>
+                  <span>Owner UMKM Fashion</span>
+                </div>
+              </article>
+              <article class="testi-card trust-reveal neon-border">
+                <p>
+                  “Flow landing page rapi, loading cepat, dan hasilnya inquiry
+                  masuk lebih konsisten.”
+                </p>
+                <div class="testi-meta">
+                  <strong>Dina Aulia</strong>
+                  <span>Personal Brand Coach</span>
+                </div>
+              </article>
+              <article class="testi-card trust-reveal neon-border">
+                <p>
+                  “Responsnya cepat dan detail. Revisi jalan mulus, final
+                  website persis ekspektasi.”
+                </p>
+                <div class="testi-meta">
+                  <strong>Fahmi Akbar</strong>
+                  <span>Founder Agency Lokal</span>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="contact section-padding">
+      <section id="cta-social" class="cta-social">
         <div class="container">
-          <h2 class="section-title reveal">Let's Talk</h2>
-          <p class="contact-subtitle reveal">Connect with me on social media</p>
-
-          <div class="social-grid">
-            <!-- WhatsApp -->
-            <a
-              href="https://wa.me/6288975591664"
-              target="_blank"
-              class="social-card reveal"
-            >
-              <div class="social-border-line"></div>
-              <div class="social-content">
-                <div class="social-icon"><i class="fab fa-whatsapp"></i></div>
-                <div class="social-info">
-                  <span>WhatsApp</span>
-                  <p>Chat with me</p>
-                </div>
-              </div>
-            </a>
-
-            <!-- Instagram -->
-            <a
-              href="https://www.instagram.com/oppa_enal/"
-              target="_blank"
-              class="social-card reveal"
-            >
-              <div class="social-border-line"></div>
-              <div class="social-content">
-                <div class="social-icon"><i class="fab fa-instagram"></i></div>
-                <div class="social-info">
-                  <span>Instagram</span>
-                  <p>Follow my journey</p>
-                </div>
-              </div>
-            </a>
-
-            <!-- TikTok -->
-            <a
-              href="https://www.tiktok.com/@oppachan03"
-              target="_blank"
-              class="social-card reveal"
-            >
-              <div class="social-border-line"></div>
-              <div class="social-content">
-                <div class="social-icon"><i class="fab fa-tiktok"></i></div>
-                <div class="social-info">
-                  <span>TikTok</span>
-                  <p>Creative content</p>
-                </div>
-              </div>
-            </a>
-
-            <!-- Facebook -->
-            <a
-              href="https://www.facebook.com/enal.pelaut"
-              target="_blank"
-              class="social-card reveal"
-            >
-              <div class="social-border-line"></div>
-              <div class="social-content">
-                <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
-                <div class="social-info">
-                  <span>Facebook</span>
-                  <p>Let's be friends</p>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="container">
-          <div class="footer-seo">
-            <p>
-              Jasa Pembuatan Website | Jasa Landing Page | Jasa Website Company
-              Profile | Jasa Website Ecommerce | Web Developer Indonesia |
-              Website Bisnis Profesional | Website Responsive
+          <div class="cta-card neon-border cta-reveal">
+            <p class="section-label">Follow & Connect</p>
+            <h2 class="section-title">Terhubung di Social Media OPPACHAN</h2>
+            <p class="cta-description">
+              Dapatkan update konten terbaru, tips website, dan insight digital
+              branding lewat Facebook, Instagram, dan TikTok.
             </p>
+            <div class="cta-social-links">
+              <a
+                href="https://www.facebook.com/enal.pelaut"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-social-link neon-border"
+              >
+                <img src="asset/facebook.png" alt="Facebook" />
+                <span>Facebook</span>
+              </a>
+              <a
+                href="https://www.instagram.com/oppa_enal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-social-link neon-border"
+              >
+                <img src="asset/instagram.png" alt="Instagram" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/@oppachan03?is_from_webapp=1&sender_device=pc"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-social-link neon-border"
+              >
+                <img src="asset/tiktok.png" alt="TikTok" />
+                <span>TikTok</span>
+              </a>
+            </div>
           </div>
-          <p class="copyright">&copy; 2024 OPPACHAN. All rights reserved.</p>
         </div>
-      </footer>
+      </section>
+
+      <section id="ai-agent" class="ai-agent">
+        <div class="container">
+          <div class="ai-agent-card neon-border ai-reveal">
+            <p class="section-label">AI Agent</p>
+            <h2 class="section-title">Tanya AI Tentang Layanan Saya</h2>
+            <div class="ai-agent-form">
+              <input
+                id="chatInput"
+                placeholder="Ask AI about my services"
+                autocomplete="off"
+              />
+              <button onclick="sendMessage()" type="button">Send</button>
+            </div>
+            <div id="aiResponse"></div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="container footer-layout">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <img src="asset/logo.png" alt="OPPACHAN logo" />
+            <span>OPPACHAN</span>
+          </a>
+          <p>Membangun identitas digital yang berkelas dan berdampak.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#trust">Why Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-social">
+          <h4>Social Media</h4>
+          <div class="social-icons">
+            <a href="https://www.instagram.com/oppa_enal/" target="_blank"
+              ><img src="asset/instagram.png" alt="Instagram"
+            /></a>
+            <a
+              href="https://www.tiktok.com/@oppachan03?is_from_webapp=1&sender_device=pc"
+              target="_blank"
+              ><img src="asset/tiktok.png" alt="TikTok"
+            /></a>
+            <a href="https://www.facebook.com/enal.pelaut" target="_blank"
+              ><img src="asset/facebook.png" alt="Facebook"
+            /></a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-seo">
+        <p class="footer-seo-title">SEO Keywords</p>
+        <ul class="footer-seo-list">
+          <li>Freelance Web Developer Indonesia</li>
+          <li>React Web Developer</li>
+          <li>Next.js Web Developer</li>
+          <li>Landing Page Developer</li>
+          <li>Business Website Developer</li>
+          <li>Responsive Website Developer</li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 OPPACHAN. All rights reserved.</p>
+      </div>
+    </footer>
 
     <script src="js/main.js"></script>
   </body>
